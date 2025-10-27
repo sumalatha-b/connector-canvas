@@ -1,0 +1,269 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/courseByUserId",
+  "definitions": {"courseByUserId": {
+    "type": "array",
+    "items": {
+      "additionalProperties": true,
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "uuid",
+        "is_public",
+        "created_at",
+        "course_code",
+        "default_view",
+        "root_account_id",
+        "enrollment_term_id",
+        "public_syllabus",
+        "public_syllabus_to_auth",
+        "storage_quota_mb",
+        "is_public_to_auth_users",
+        "homeroom_course",
+        "apply_assignment_group_weights",
+        "calendar",
+        "time_zone",
+        "blueprint",
+        "template",
+        "enrollments",
+        "hide_final_grades",
+        "workflow_state",
+        "restrict_enrollments_to_course_dates"
+      ],
+      "properties": {
+        "root_account_id": {"type": "integer"},
+        "storage_quota_mb": {"type": "integer"},
+        "template": {"type": "boolean"},
+        "end_at": {"anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {"type": "null"}
+        ]},
+        "integration_id": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "public_syllabus_to_auth": {"type": "boolean"},
+        "public_syllabus": {"type": "boolean"},
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "sis_course_id": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "course_format": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "start_at": {"anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {"type": "null"}
+        ]},
+        "enrollment_term_id": {"type": "integer"},
+        "uuid": {"type": "string"},
+        "course_code": {"type": "string"},
+        "course_color": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "grading_standard_id": {"anyOf": [
+          {"type": "integer"},
+          {"type": "null"}
+        ]},
+        "workflow_state": {"type": "string"},
+        "id": {"type": "integer"},
+        "homeroom_course": {"type": "boolean"},
+        "default_view": {"type": "string"},
+        "is_public_to_auth_users": {"type": "boolean"},
+        "grade_passback_setting": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "calendar": {
+          "additionalProperties": true,
+          "type": "object",
+          "required": ["ics"],
+          "properties": {"ics": {"type": "string"}}
+        },
+        "apply_assignment_group_weights": {"type": "boolean"},
+        "hide_final_grades": {"type": "boolean"},
+        "friendly_name": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "restrict_enrollments_to_course_dates": {"type": "boolean"},
+        "time_zone": {"type": "string"},
+        "enrollments": {
+          "type": "array",
+          "items": {
+            "additionalProperties": true,
+            "type": "object",
+            "required": [
+              "type",
+              "role",
+              "role_id",
+              "user_id",
+              "enrollment_state",
+              "limit_privileges_to_course_section"
+            ],
+            "properties": {
+              "role": {"type": "string"},
+              "enrollment_state": {"type": "string"},
+              "role_id": {"type": "integer"},
+              "user_id": {"type": "integer"},
+              "type": {"type": "string"},
+              "limit_privileges_to_course_section": {"type": "boolean"}
+            }
+          }
+        },
+        "blueprint": {"type": "boolean"},
+        "license": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "account_id": {"type": "integer"},
+        "name": {"type": "string"},
+        "is_public": {"type": "boolean"}
+      }
+    },
+    "example": [
+      {
+        "root_account_id": 10,
+        "storage_quota_mb": 500,
+        "template": false,
+        "end_at": "2026-05-15T17:00:00Z",
+        "integration_id": null,
+        "public_syllabus_to_auth": false,
+        "public_syllabus": false,
+        "created_at": "2025-08-28T13:40:50Z",
+        "sis_course_id": null,
+        "course_format": "online",
+        "start_at": "2025-09-01T08:00:00Z",
+        "enrollment_term_id": 1,
+        "uuid": "lOITnGFZR4Rq3Iq7s5awdQwHwREcVH0JTPsGy6Si",
+        "course_code": "NC101",
+        "course_color": null,
+        "grading_standard_id": null,
+        "workflow_state": "available",
+        "id": 12703035,
+        "homeroom_course": false,
+        "default_view": "modules",
+        "is_public_to_auth_users": false,
+        "grade_passback_setting": "nightly_sync",
+        "calendar": {"ics": "https://canvas.instructure.com/feeds/calendars/course_lOITnGFZR4Rq3Iq7s5awdQwHwREcVH0JTPsGy6Si.ics"},
+        "apply_assignment_group_weights": true,
+        "hide_final_grades": false,
+        "friendly_name": null,
+        "restrict_enrollments_to_course_dates": true,
+        "time_zone": "America/Denver",
+        "enrollments": [{
+          "role": "TeacherEnrollment",
+          "enrollment_state": "active",
+          "role_id": 994,
+          "user_id": 118064555,
+          "type": "teacher",
+          "limit_privileges_to_course_section": false
+        }],
+        "blueprint": false,
+        "license": "cc_by_nc",
+        "account_id": 81259,
+        "name": "Java",
+        "is_public": false
+      },
+      {
+        "root_account_id": 10,
+        "storage_quota_mb": 500,
+        "template": false,
+        "end_at": null,
+        "integration_id": null,
+        "public_syllabus_to_auth": false,
+        "public_syllabus": false,
+        "created_at": "2025-08-19T10:48:34Z",
+        "sis_course_id": null,
+        "start_at": null,
+        "enrollment_term_id": 1,
+        "uuid": "aP94gB2vYO9wEL1l3J7sU3KseHxef3UUvDa6zfnb",
+        "course_code": "science",
+        "course_color": null,
+        "grading_standard_id": null,
+        "workflow_state": "unpublished",
+        "id": 12635863,
+        "homeroom_course": false,
+        "default_view": "modules",
+        "is_public_to_auth_users": false,
+        "grade_passback_setting": null,
+        "calendar": {"ics": "https://canvas.instructure.com/feeds/calendars/course_aP94gB2vYO9wEL1l3J7sU3KseHxef3UUvDa6zfnb.ics"},
+        "apply_assignment_group_weights": false,
+        "hide_final_grades": false,
+        "friendly_name": null,
+        "restrict_enrollments_to_course_dates": false,
+        "time_zone": "America/Denver",
+        "enrollments": [{
+          "role": "TeacherEnrollment",
+          "enrollment_state": "active",
+          "role_id": 994,
+          "user_id": 118064555,
+          "type": "teacher",
+          "limit_privileges_to_course_section": false
+        }],
+        "blueprint": false,
+        "license": null,
+        "account_id": 81259,
+        "name": "science",
+        "is_public": false
+      },
+      {
+        "root_account_id": 10,
+        "storage_quota_mb": 500,
+        "template": false,
+        "end_at": "2026-05-30T23:59:59Z",
+        "integration_id": "INTEGRATION123",
+        "public_syllabus_to_auth": true,
+        "public_syllabus": true,
+        "created_at": "2025-08-28T11:56:43Z",
+        "sis_course_id": null,
+        "course_format": "online",
+        "start_at": "2025-09-01T08:00:00Z",
+        "enrollment_term_id": 1,
+        "uuid": "hz0PavvRtAwaA3DGNRyQonWQkpr78TJ1S3VdpNwt",
+        "course_code": "UPDATED101",
+        "course_color": "#337ab7",
+        "grading_standard_id": null,
+        "workflow_state": "available",
+        "id": 12702521,
+        "homeroom_course": false,
+        "default_view": "modules",
+        "is_public_to_auth_users": true,
+        "grade_passback_setting": "nightly_sync",
+        "calendar": {"ics": "https://canvas.instructure.com/feeds/calendars/course_hz0PavvRtAwaA3DGNRyQonWQkpr78TJ1S3VdpNwt.ics"},
+        "apply_assignment_group_weights": true,
+        "hide_final_grades": false,
+        "friendly_name": null,
+        "restrict_enrollments_to_course_dates": true,
+        "time_zone": "America/New_York",
+        "enrollments": [{
+          "role": "TeacherEnrollment",
+          "enrollment_state": "active",
+          "role_id": 994,
+          "user_id": 118064555,
+          "type": "teacher",
+          "limit_privileges_to_course_section": false
+        }],
+        "blueprint": false,
+        "license": "cc_by",
+        "account_id": 81259,
+        "name": "Updated Course Name 10",
+        "is_public": false
+      }
+    ]
+  }}
+}

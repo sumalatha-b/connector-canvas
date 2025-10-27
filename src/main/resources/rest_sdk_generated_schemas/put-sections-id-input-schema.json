@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/updateSectionReq",
+  "definitions": {"updateSectionReq": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": ["course_section"],
+    "properties": {
+      "course_section": {
+        "additionalProperties": true,
+        "type": "object",
+        "properties": {
+          "restrict_enrollments_to_section_dates": {"anyOf": [
+            {"type": "boolean"},
+            {"type": "null"}
+          ]},
+          "end_at": {"anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {"type": "null"}
+          ]},
+          "integration_id": {"type": "string"},
+          "name": {"type": "string"},
+          "sis_section_id": {"type": "string"},
+          "start_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        }
+      },
+      "override_sis_stickiness": {"type": "boolean"}
+    },
+    "example": {
+      "course_section": {
+        "restrict_enrollments_to_section_dates": true,
+        "end_at": "2025-12-15T23:59:59Z",
+        "integration_id": "3452342345",
+        "name": "Updated Section Name",
+        "sis_section_id": "s34643",
+        "start_at": "2025-09-01T01:00:00Z"
+      },
+      "override_sis_stickiness": false
+    }
+  }}
+}

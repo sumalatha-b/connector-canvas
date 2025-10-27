@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--suppress HtmlUnknownTag --><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<name>Canvas</name>
+	<description>Canvas LMS is a cloud-based learning management system that allows educators to create and manage courses, assignments, quizzes, and student communication in a flexible and user-friendly platform.</description>
+	<parent>
+		<groupId>com.mulesoft.connectivity</groupId>
+		<artifactId>rest-sdk-connector-parent-pom</artifactId>
+		<version>0.8.0-RC4</version>
+	</parent>
+
+	<groupId>57a49eeb-906b-45be-acf5-deb2e88a1380</groupId>
+	<artifactId>canvas-lms-api</artifactId>
+	<version>1.0.6-BETA</version>
+	<packaging>mule-extension</packaging>
+
+	<properties>
+		<rest.sdk.commons.version>${project.parent.version}</rest.sdk.commons.version>
+		<rest.sdk.mojo.version>${project.parent.version}</rest.sdk.mojo.version>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.mule.runtime.plugins</groupId>
+				<artifactId>mule-extensions-maven-plugin</artifactId>
+				 <version>1.6.0</version>
+                <extensions>true</extensions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>com.mulesoft.munit</groupId>
+				<artifactId>munit-extensions-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+	<repositories>
+		<repository>
+			<id>anypoint-exchange-v3</id>
+			<name>Anypoint Exchange V3</name>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/maven</url>
+			<layout>default</layout>
+		</repository>
+	</repositories>
+		<distributionManagement>
+ 
+			<repository>
+			 
+			<id>Exchange2</id>
+			 
+			<name>Mule Repo</name>
+			 
+			<url>https://maven.anypoint.mulesoft.com/api/v1/organizations/57a49eeb-906b-45be-acf5-deb2e88a1380/maven</url>
+			 
+			<!-- <url>http://repository.mulesoft.org/releases/</url> -->
+			 
+			<layout>default</layout>
+			 
+			</repository>
+			 
+		</distributionManagement>
+</project>

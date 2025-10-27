@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/updateCourseRes",
+  "definitions": {"updateCourseRes": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "id",
+      "root_account_id",
+      "grade_passback_setting",
+      "name",
+      "start_at",
+      "is_public",
+      "course_code",
+      "default_view",
+      "license",
+      "account_id",
+      "uuid",
+      "created_at",
+      "enrollment_term_id",
+      "end_at",
+      "public_syllabus",
+      "public_syllabus_to_auth",
+      "storage_quota_mb",
+      "is_public_to_auth_users",
+      "homeroom_course",
+      "hide_final_grades",
+      "apply_assignment_group_weights",
+      "calendar",
+      "time_zone",
+      "blueprint",
+      "template",
+      "workflow_state",
+      "course_format",
+      "restrict_enrollments_to_course_dates"
+    ],
+    "properties": {
+      "root_account_id": {"type": "integer"},
+      "storage_quota_mb": {"type": "integer"},
+      "template": {"type": "boolean"},
+      "end_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "integration_id": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "public_syllabus_to_auth": {"type": "boolean"},
+      "public_syllabus": {"type": "boolean"},
+      "created_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "sis_course_id": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "course_format": {"type": "string"},
+      "start_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "enrollment_term_id": {"type": "integer"},
+      "uuid": {"type": "string"},
+      "course_code": {"type": "string"},
+      "course_color": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "grading_standard_id": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "workflow_state": {"type": "string"},
+      "id": {"type": "integer"},
+      "homeroom_course": {"type": "boolean"},
+      "default_view": {"type": "string"},
+      "is_public_to_auth_users": {"type": "boolean"},
+      "grade_passback_setting": {"type": "string"},
+      "calendar": {
+        "additionalProperties": true,
+        "type": "object",
+        "required": ["ics"],
+        "properties": {"ics": {"type": "string"}}
+      },
+      "hide_final_grades": {"type": "boolean"},
+      "apply_assignment_group_weights": {"type": "boolean"},
+      "friendly_name": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "restrict_enrollments_to_course_dates": {"type": "boolean"},
+      "time_zone": {"type": "string"},
+      "blueprint": {"type": "boolean"},
+      "license": {"type": "string"},
+      "account_id": {"type": "integer"},
+      "name": {"type": "string"},
+      "is_public": {"type": "boolean"}
+    },
+    "example": {
+      "root_account_id": 10,
+      "storage_quota_mb": 500,
+      "template": false,
+      "end_at": "2026-05-30T23:59:59Z",
+      "integration_id": "INTEGRATION123",
+      "public_syllabus_to_auth": true,
+      "public_syllabus": true,
+      "created_at": "2025-08-28T11:56:43Z",
+      "sis_course_id": null,
+      "course_format": "online",
+      "start_at": "2025-09-01T08:00:00Z",
+      "enrollment_term_id": 1,
+      "uuid": "hz0PavvRtAwaA3DGNRyQonWQkpr78TJ1S3VdpNwt",
+      "course_code": "UPDATED101",
+      "course_color": "#337ab7",
+      "grading_standard_id": null,
+      "workflow_state": "available",
+      "id": 12702521,
+      "homeroom_course": false,
+      "default_view": "modules",
+      "is_public_to_auth_users": true,
+      "grade_passback_setting": "nightly_sync",
+      "calendar": {"ics": "https://canvas.instructure.com/feeds/calendars/course_hz0PavvRtAwaA3DGNRyQonWQkpr78TJ1S3VdpNwt.ics"},
+      "hide_final_grades": false,
+      "apply_assignment_group_weights": true,
+      "friendly_name": null,
+      "restrict_enrollments_to_course_dates": true,
+      "time_zone": "America/New_York",
+      "blueprint": false,
+      "license": "cc_by",
+      "account_id": 81259,
+      "name": "Updated Course Name 07",
+      "is_public": false
+    }
+  }}
+}

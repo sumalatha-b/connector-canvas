@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/updateSectionRes",
+  "definitions": {"updateSectionRes": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "course_id"
+    ],
+    "properties": {
+      "restrict_enrollments_to_section_dates": {"anyOf": [
+        {"type": "boolean"},
+        {"type": "null"}
+      ]},
+      "course_id": {"type": "integer"},
+      "end_at": {"anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {"type": "null"}
+      ]},
+      "integration_id": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "nonxlist_course_id": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "name": {"type": "string"},
+      "sis_course_id": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "id": {"type": "integer"},
+      "sis_section_id": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "sis_import_id": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "total_students": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "start_at": {"anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {"type": "null"}
+      ]}
+    },
+    "example": {
+      "restrict_enrollments_to_section_dates": true,
+      "course_id": 7,
+      "end_at": "2025-12-15T23:59:59Z",
+      "integration_id": "3452342345",
+      "nonxlist_course_id": null,
+      "name": "Updated Section Name",
+      "sis_course_id": "7",
+      "id": 1,
+      "sis_section_id": "s34643",
+      "sis_import_id": 47,
+      "total_students": 13,
+      "start_at": "2025-09-01T01:00:00Z"
+    }
+  }}
+}

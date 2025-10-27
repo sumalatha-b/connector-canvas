@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/SectionReq",
+  "definitions": {"SectionReq": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": ["course_section"],
+    "properties": {
+      "enable_sis_reactivation": {"type": "boolean"},
+      "course_section": {
+        "additionalProperties": true,
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "restrict_enrollments_to_section_dates": {"type": "boolean"},
+          "end_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "integration_id": {"type": "string"},
+          "name": {"type": "string"},
+          "sis_section_id": {"type": "string"},
+          "start_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "example": {
+      "enable_sis_reactivation": true,
+      "course_section": {
+        "restrict_enrollments_to_section_dates": true,
+        "end_at": "2026-05-15T17:00:00Z",
+        "integration_id": "INT-SEC-01",
+        "name": "Section A",
+        "sis_section_id": "SIS-SEC-2025",
+        "start_at": "2025-09-01T08:00:00Z"
+      }
+    }
+  }}
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/courseProgress",
+  "definitions": {"courseProgress": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": ["requirement_count"],
+    "properties": {
+      "requirement_completed_count": {"type": "integer"},
+      "next_requirement_url": {"type": "string"},
+      "completed_at": {"type": "string"},
+      "requirement_count": {"type": "integer"}
+    },
+    "example": {
+      "requirement_completed_count": 1,
+      "next_requirement_url": "http://localhost/courses/1/modules/items/2",
+      "completed_at": "2013-06-01T00:00:00-06:00",
+      "requirement_count": 10
+    }
+  }}
+}

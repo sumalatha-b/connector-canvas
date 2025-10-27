@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/missingSubmission",
+  "definitions": {"missingSubmission": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": ["url"],
+    "properties": {
+      "new_tab": {"type": "boolean"},
+      "resource_link_id": {"type": "string"},
+      "url": {"type": "string"}
+    },
+    "example": {
+      "new_tab": false,
+      "resource_link_id": "ab81173af98b8c33e66a",
+      "url": "http://instructure.com"
+    }
+  }}
+}

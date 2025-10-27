@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/createUserRes",
+  "definitions": {"createUserRes": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "login_id"
+    ],
+    "properties": {
+      "login_id": {"type": "string"},
+      "integration_id": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "avatar_state": {"type": "string"},
+      "last_login": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "last_name": {"type": "string"},
+      "sis_user_id": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "bio": {"type": "string"},
+      "locale": {"type": "string"},
+      "time_zone": {"type": "string"},
+      "enrollments": {"anyOf": [
+        {},
+        {"type": "null"}
+      ]},
+      "avatar_url": {"type": "string"},
+      "name": {"type": "string"},
+      "sortable_name": {"type": "string"},
+      "short_name": {"type": "string"},
+      "pronouns": {"type": "string"},
+      "id": {"type": "integer"},
+      "sis_import_id": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "first_name": {"type": "string"},
+      "email": {"type": "string"}
+    },
+    "example": {
+      "login_id": "sheldon@caltech.example.com",
+      "integration_id": "ABC59802",
+      "avatar_state": "approved",
+      "last_login": "2012-05-30T17:45:25Z",
+      "last_name": "Cooper",
+      "sis_user_id": "SHEL93921",
+      "bio": "I like the Muppets.",
+      "locale": "tlh",
+      "time_zone": "America/Denver",
+      "enrollments": null,
+      "avatar_url": "https://en.gravatar.com/avatar/d8cb8c8cd40ddf0cd05241443a591868?s=80&r=g",
+      "name": "Sheldon Cooper",
+      "sortable_name": "Cooper, Sheldon",
+      "short_name": "Shelly",
+      "pronouns": "he/him",
+      "id": 2,
+      "sis_import_id": 18,
+      "first_name": "Sheldon",
+      "email": "sheldon@caltech.example.com"
+    }
+  }}
+}

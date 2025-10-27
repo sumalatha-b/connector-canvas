@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/User",
+  "definitions": {"User": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "created_at",
+      "sortable_name",
+      "short_name",
+      "avatar_url",
+      "last_name",
+      "first_name",
+      "effective_locale",
+      "permissions"
+    ],
+    "properties": {
+      "avatar_url": {"type": "string"},
+      "effective_locale": {"type": "string"},
+      "permissions": {
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "can_update_name",
+          "can_update_avatar",
+          "limit_parent_app_web_access"
+        ],
+        "properties": {
+          "can_update_name": {"type": "boolean"},
+          "can_update_avatar": {"type": "boolean"},
+          "limit_parent_app_web_access": {"type": "boolean"}
+        }
+      },
+      "name": {"type": "string"},
+      "created_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "sortable_name": {"type": "string"},
+      "last_name": {"type": "string"},
+      "short_name": {"type": "string"},
+      "id": {"type": "integer"},
+      "locale": {"anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]},
+      "first_name": {"type": "string"}
+    },
+    "example": {
+      "avatar_url": "https://canvas.instructure.com/images/messages/avatar-50.png",
+      "effective_locale": "en",
+      "permissions": {
+        "can_update_name": true,
+        "can_update_avatar": true,
+        "limit_parent_app_web_access": false
+      },
+      "name": "Aurosmit Sahoo",
+      "created_at": "2025-08-08T04:07:23-06:00",
+      "sortable_name": "Sahoo, Aurosmit",
+      "last_name": "Sahoo",
+      "short_name": "Aurosmit Sahoo",
+      "id": 118064555,
+      "locale": null,
+      "first_name": "Aurosmit"
+    }
+  }}
+}

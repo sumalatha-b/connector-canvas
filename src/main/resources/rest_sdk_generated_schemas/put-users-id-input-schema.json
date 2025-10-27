@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/updateUser",
+  "definitions": {"updateUser": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": ["user"],
+    "properties": {
+      "override_sis_stickiness": {"type": "boolean"},
+      "user": {
+        "additionalProperties": true,
+        "type": "object",
+        "properties": {
+          "pronunciation": {"type": "string"},
+          "name": {"type": "string"},
+          "sortable_name": {"type": "string"},
+          "bio": {"type": "string"},
+          "short_name": {"type": "string"},
+          "pronouns": {"type": "string"},
+          "avatar": {
+            "additionalProperties": true,
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "submitted",
+                  "approved",
+                  "locked",
+                  "reported",
+                  "re_reported"
+                ]
+              },
+              "url": {"type": "string"},
+              "token": {"type": "string"}
+            }
+          },
+          "time_zone": {"type": "string"},
+          "locale": {"type": "string"},
+          "title": {"type": "string"},
+          "event": {
+            "type": "string",
+            "enum": [
+              "suspend",
+              "unsuspend"
+            ]
+          },
+          "email": {"type": "string"}
+        }
+      }
+    },
+    "example": {
+      "override_sis_stickiness": true,
+      "user": {
+        "pronunciation": "Shell-don",
+        "name": "Sheldon Cooper",
+        "sortable_name": "Cooper, Sheldon",
+        "bio": "Theoretical physicist at Caltech.",
+        "short_name": "Shelly",
+        "pronouns": "he/him",
+        "avatar": {"token": "opaque_token"},
+        "time_zone": "Pacific Time (US & Canada)",
+        "locale": "en",
+        "title": "Dr.",
+        "event": "unsuspend",
+        "email": "sheldon@example.com"
+      }
+    }
+  }}
+}

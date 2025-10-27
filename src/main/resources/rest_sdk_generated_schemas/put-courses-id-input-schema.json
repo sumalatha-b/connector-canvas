@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/updateCourseReq",
+  "definitions": {"updateCourseReq": {
+    "additionalProperties": true,
+    "type": "object",
+    "properties": {
+      "offer": {"type": "boolean"},
+      "course": {
+        "additionalProperties": true,
+        "type": "object",
+        "properties": {
+          "template": {"type": "boolean"},
+          "end_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "integration_id": {"type": "string"},
+          "public_description": {"type": "string"},
+          "public_syllabus_to_auth": {"type": "boolean"},
+          "public_syllabus": {"type": "boolean"},
+          "allow_student_wiki_edits": {"type": "boolean"},
+          "sis_course_id": {"type": "string"},
+          "course_format": {"type": "string"},
+          "start_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "course_code": {"type": "string"},
+          "course_color": {"type": "string"},
+          "grading_standard_id": {"type": "integer"},
+          "default_view": {"type": "string"},
+          "is_public_to_auth_users": {"type": "boolean"},
+          "grade_passback_setting": {"type": "string"},
+          "post_manually": {"type": "boolean"},
+          "hide_final_grades": {"type": "boolean"},
+          "apply_assignment_group_weights": {"type": "boolean"},
+          "open_enrollment": {"type": "boolean"},
+          "friendly_name": {"type": "string"},
+          "restrict_enrollments_to_course_dates": {"type": "boolean"},
+          "conditional_release": {"type": "boolean"},
+          "allow_wiki_comments": {"type": "boolean"},
+          "term_id": {"type": "integer"},
+          "time_zone": {"type": "string"},
+          "blueprint": {"type": "boolean"},
+          "license": {"type": "string"},
+          "account_id": {"type": "integer"},
+          "allow_student_forum_attachments": {"type": "boolean"},
+          "syllabus_body": {"type": "string"},
+          "name": {"type": "string"},
+          "is_public": {"type": "boolean"},
+          "self_enrollment": {"type": "boolean"}
+        }
+      }
+    },
+    "example": {
+      "offer": false,
+      "course": {
+        "template": false,
+        "end_at": "2026-05-30T23:59:59Z",
+        "integration_id": "INTEGRATION123",
+        "public_description": "Updated public description for the course.",
+        "public_syllabus_to_auth": true,
+        "public_syllabus": true,
+        "allow_student_wiki_edits": true,
+        "sis_course_id": "UPDATED101-SIS",
+        "course_format": "online",
+        "start_at": "2025-09-01T08:00:00Z",
+        "course_code": "UPDATED101",
+        "course_color": "#337ab7",
+        "grading_standard_id": 25,
+        "default_view": "modules",
+        "is_public_to_auth_users": true,
+        "grade_passback_setting": "nightly_sync",
+        "post_manually": false,
+        "hide_final_grades": false,
+        "apply_assignment_group_weights": true,
+        "open_enrollment": true,
+        "friendly_name": "Updated Friendly Name",
+        "restrict_enrollments_to_course_dates": true,
+        "conditional_release": true,
+        "allow_wiki_comments": true,
+        "term_id": 34,
+        "time_zone": "America/New_York",
+        "blueprint": false,
+        "license": "cc_by",
+        "account_id": 81259,
+        "allow_student_forum_attachments": true,
+        "syllabus_body": "<p>Updated syllabus content here.<\/p>",
+        "name": "Updated Course Name 07",
+        "is_public": false,
+        "self_enrollment": false
+      }
+    }
+  }}
+}

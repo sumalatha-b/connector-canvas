@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/section",
+  "definitions": {"section": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "course_id"
+    ],
+    "properties": {
+      "restrict_enrollments_to_section_dates": {"anyOf": [
+        {"type": "boolean"},
+        {"type": "null"}
+      ]},
+      "course_id": {"type": "integer"},
+      "end_at": {"anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {"type": "null"}
+      ]},
+      "integration_id": {"type": "string"},
+      "nonxlist_course_id": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "name": {"type": "string"},
+      "sis_course_id": {"type": "string"},
+      "id": {"type": "integer"},
+      "sis_section_id": {"type": "string"},
+      "sis_import_id": {"type": "integer"},
+      "total_students": {"type": "integer"},
+      "start_at": {
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "example": {
+      "restrict_enrollments_to_section_dates": null,
+      "course_id": 7,
+      "end_at": null,
+      "integration_id": "3452342345",
+      "nonxlist_course_id": null,
+      "name": "Section A",
+      "sis_course_id": "7",
+      "id": 1,
+      "sis_section_id": "s34643",
+      "sis_import_id": 47,
+      "total_students": 13,
+      "start_at": "2012-06-01T00:00:00-06:00"
+    }
+  }}
+}

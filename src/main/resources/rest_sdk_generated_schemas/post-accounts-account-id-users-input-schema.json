@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/createUserReq",
+  "definitions": {"createUserReq": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "user",
+      "pseudonym"
+    ],
+    "properties": {
+      "communication_channel": {
+        "additionalProperties": true,
+        "type": "object",
+        "properties": {
+          "address": {"type": "string"},
+          "confirmation_url": {"type": "boolean"},
+          "type": {"type": "string"},
+          "skip_confirmation": {"type": "boolean"}
+        }
+      },
+      "force_validations": {"type": "boolean"},
+      "enable_sis_reactivation": {"type": "boolean"},
+      "destination": {"type": "string"},
+      "initial_enrollment_type": {"type": "string"},
+      "pairing_code": {
+        "additionalProperties": true,
+        "type": "object",
+        "properties": {"code": {"type": "string"}}
+      },
+      "user": {
+        "additionalProperties": true,
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string"},
+          "sortable_name": {"type": "string"},
+          "skip_registration": {"type": "boolean"},
+          "short_name": {"type": "string"},
+          "terms_of_use": {"type": "boolean"},
+          "time_zone": {"type": "string"},
+          "locale": {"type": "string"}
+        }
+      },
+      "pseudonym": {
+        "additionalProperties": true,
+        "type": "object",
+        "required": ["unique_id"],
+        "properties": {
+          "password": {"type": "string"},
+          "unique_id": {"type": "string"},
+          "integration_id": {"type": "string"},
+          "force_self_registration": {"type": "boolean"},
+          "sis_user_id": {"type": "string"},
+          "send_confirmation": {"type": "boolean"},
+          "authentication_provider_id": {"type": "string"}
+        }
+      }
+    },
+    "example": {
+      "communication_channel": {
+        "address": "sheldon@caltech.example.com",
+        "confirmation_url": false,
+        "type": "email",
+        "skip_confirmation": false
+      },
+      "force_validations": true,
+      "enable_sis_reactivation": false,
+      "destination": "https://canvas.example.com/home",
+      "initial_enrollment_type": "observer",
+      "pairing_code": {"code": "PARENT1234"},
+      "user": {
+        "name": "Sheldon Cooper",
+        "sortable_name": "Cooper, Sheldon",
+        "skip_registration": false,
+        "short_name": "Shelly",
+        "terms_of_use": true,
+        "time_zone": "America/Denver",
+        "locale": "tlh"
+      },
+      "pseudonym": {
+        "password": "P@ssw0rd123",
+        "unique_id": "sheldon@caltech.example.com",
+        "integration_id": "ABC59802",
+        "force_self_registration": false,
+        "sis_user_id": "SHEL93921",
+        "send_confirmation": true,
+        "authentication_provider_id": "ldap_provider_1"
+      }
+    }
+  }}
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/sectionCrosslistReq",
+  "definitions": {"sectionCrosslistReq": {
+    "additionalProperties": true,
+    "type": "object",
+    "properties": {"override_sis_stickiness": {
+      "description": "Default is true. If false, any fields containing â\u20acœstickyâ\u20ac� changes will not be updated.",
+      "type": "boolean"
+    }},
+    "example": {"override_sis_stickiness": false}
+  }}
+}

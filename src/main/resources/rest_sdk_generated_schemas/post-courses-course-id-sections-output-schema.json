@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/SectionRes",
+  "definitions": {"SectionRes": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "course_id"
+    ],
+    "properties": {
+      "restrict_enrollments_to_section_dates": {"type": "boolean"},
+      "root_account_id": {"type": "integer"},
+      "end_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "course_id": {"type": "integer"},
+      "integration_id": {"type": "string"},
+      "nonxlist_course_id": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "name": {"type": "string"},
+      "created_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "id": {"type": "integer"},
+      "sis_section_id": {"type": "string"},
+      "sis_import_id": {"anyOf": [
+        {"type": "integer"},
+        {"type": "null"}
+      ]},
+      "start_at": {
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "example": {
+      "restrict_enrollments_to_section_dates": true,
+      "root_account_id": 81259,
+      "end_at": "2026-05-15T17:00:00Z",
+      "course_id": 12702549,
+      "integration_id": "INT-SEC-01",
+      "nonxlist_course_id": null,
+      "name": "Section A",
+      "created_at": "2025-08-28T12:02:17Z",
+      "id": 223344,
+      "sis_section_id": "SIS-SEC-2025",
+      "sis_import_id": null,
+      "start_at": "2025-09-01T08:00:00Z"
+    }
+  }}
+}

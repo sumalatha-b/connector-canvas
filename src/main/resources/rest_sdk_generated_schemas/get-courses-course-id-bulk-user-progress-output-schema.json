@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/coursebulkuserprogress",
+  "definitions": {"coursebulkuserprogress": {
+    "type": "array",
+    "items": {
+      "additionalProperties": true,
+      "type": "object",
+      "required": [
+        "id",
+        "progress"
+      ],
+      "properties": {
+        "avatar_image_url": {"type": "string"},
+        "html_url": {"type": "string"},
+        "progress": {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "requirement_completed_count": {"type": "integer"},
+            "next_requirement_url": {"anyOf": [
+              {"type": "string"},
+              {"type": "null"}
+            ]},
+            "completed_at": {"anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {"type": "null"}
+            ]},
+            "requirement_count": {"type": "integer"}
+          }
+        },
+        "pronouns": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "id": {"type": "integer"},
+        "display_name": {"type": "string"}
+      }
+    },
+    "example": [
+      {
+        "avatar_image_url": "https://<canvas>/images/messages/avatar-50.png",
+        "html_url": "https://<canvas>/courses/1/users/1",
+        "progress": {
+          "requirement_completed_count": 1,
+          "next_requirement_url": "https://<canvas>/courses/<course_id>/modules/items/<item_id>",
+          "completed_at": null,
+          "requirement_count": 2
+        },
+        "pronouns": null,
+        "id": 1,
+        "display_name": "Test Student 1"
+      },
+      {
+        "avatar_image_url": "https://<canvas>/images/messages/avatar-50.png",
+        "html_url": "https://<canvas>/courses/1/users/2",
+        "progress": {
+          "requirement_completed_count": 2,
+          "next_requirement_url": null,
+          "completed_at": "2021-08-10T16:26:08Z",
+          "requirement_count": 2
+        },
+        "pronouns": null,
+        "id": 2,
+        "display_name": "Test Student 2"
+      }
+    ]
+  }}
+}

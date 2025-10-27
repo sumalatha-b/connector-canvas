@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/createCourseReq",
+  "definitions": {"createCourseReq": {
+    "additionalProperties": true,
+    "type": "object",
+    "required": ["course"],
+    "properties": {
+      "offer": {"type": "boolean"},
+      "enroll_me": {"type": "boolean"},
+      "skip_course_template": {"type": "boolean"},
+      "enable_sis_reactivation": {"type": "boolean"},
+      "course": {
+        "additionalProperties": true,
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "end_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "public_description": {"type": "string"},
+          "public_syllabus_to_auth": {"type": "boolean"},
+          "public_syllabus": {"type": "boolean"},
+          "allow_student_wiki_edits": {"type": "boolean"},
+          "sis_course_id": {"type": "string"},
+          "course_format": {"type": "string"},
+          "start_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "course_code": {"type": "string"},
+          "default_view": {"type": "string"},
+          "is_public_to_auth_users": {"type": "boolean"},
+          "grade_passback_setting": {"type": "string"},
+          "post_manually": {"type": "boolean"},
+          "hide_final_grades": {"type": "boolean"},
+          "apply_assignment_group_weights": {"type": "boolean"},
+          "open_enrollment": {"type": "boolean"},
+          "restrict_enrollments_to_course_dates": {"type": "boolean"},
+          "allow_wiki_comments": {"type": "boolean"},
+          "term_id": {"type": "string"},
+          "time_zone": {"type": "string"},
+          "license": {"type": "string"},
+          "allow_student_forum_attachments": {"type": "boolean"},
+          "syllabus_body": {"type": "string"},
+          "name": {"type": "string"},
+          "is_public": {"type": "boolean"},
+          "self_enrollment": {"type": "boolean"}
+        }
+      }
+    },
+    "example": {
+      "offer": true,
+      "enroll_me": true,
+      "skip_course_template": false,
+      "enable_sis_reactivation": true,
+      "course": {
+        "end_at": "2026-05-15T17:00:00Z",
+        "public_description": "Course description text here.",
+        "public_syllabus_to_auth": true,
+        "public_syllabus": true,
+        "allow_student_wiki_edits": true,
+        "sis_course_id": "NC101-2025",
+        "course_format": "online",
+        "start_at": "2025-09-01T08:00:00Z",
+        "course_code": "NC101",
+        "default_view": "modules",
+        "is_public_to_auth_users": true,
+        "grade_passback_setting": "nightly_sync",
+        "post_manually": false,
+        "hide_final_grades": false,
+        "apply_assignment_group_weights": true,
+        "open_enrollment": true,
+        "restrict_enrollments_to_course_dates": true,
+        "allow_wiki_comments": true,
+        "term_id": "1",
+        "time_zone": "America/Denver",
+        "license": "cc_by_nc",
+        "allow_student_forum_attachments": true,
+        "syllabus_body": "<p>Welcome to New Course!<\/p>",
+        "name": "New Course Title",
+        "is_public": false,
+        "self_enrollment": false
+      }
+    }
+  }}
+}

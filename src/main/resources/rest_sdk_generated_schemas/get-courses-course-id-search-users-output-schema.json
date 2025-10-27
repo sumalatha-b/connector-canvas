@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/courseSearchUser",
+  "definitions": {"courseSearchUser": {
+    "type": "array",
+    "items": {
+      "additionalProperties": true,
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "login_id": {"type": "string"},
+        "root_account": {"type": "string"},
+        "has_non_collaborative_groups": {"type": "boolean"},
+        "integration_id": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "name": {"type": "string"},
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "sortable_name": {"type": "string"},
+        "sis_user_id": {"anyOf": [
+          {"type": "string"},
+          {"type": "null"}
+        ]},
+        "short_name": {"type": "string"},
+        "id": {"type": "integer"},
+        "email": {"type": "string"}
+      }
+    },
+    "example": [{
+      "login_id": "aurosmit.sahoo@nexturn.com",
+      "root_account": "canvas.instructure.com",
+      "has_non_collaborative_groups": false,
+      "integration_id": null,
+      "name": "Aurosmit Sahoo",
+      "created_at": "2025-08-08T04:07:23-06:00",
+      "sortable_name": "Sahoo, Aurosmit",
+      "sis_user_id": null,
+      "short_name": "Aurosmit Sahoo",
+      "id": 118064555,
+      "email": "aurosmit.sahoo@nexturn.com"
+    }]
+  }}
+}

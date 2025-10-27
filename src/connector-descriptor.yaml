@@ -1,0 +1,320 @@
+#% Rest Connector Descriptor 1.0
+
+apiSpec:
+  url: 'C:\Users\SumalathaVarikallu\Documents\canvas17\canvas-lms-api.raml'
+
+connectorName: Canvas
+connectorDescription: 'Canvas LMS is a cloud-based learning management system that allows educators to create and manage courses, assignments, quizzes, and student communication in a flexible and user-friendly platform.'
+
+connectorGav:
+  groupId: com.mulesoft.connectors
+  artifactId: canvas
+  version: 1.0.0-SNAPSHOT
+
+baseUri:
+  value: 'https://canvas.instructure.com/api/v1'
+  type: parameter
+
+endpoints:
+  /users/{id}:
+    ignored: false
+    operations:
+      get:
+        displayName: User - Show user details
+        description: Get user details by ID
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+      put:
+        displayName: User - Edit a user
+        description: Modify an existing user.
+        inputMediaType: application/json
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+  /courses/{id}:
+    ignored: false
+    operations:
+      get:
+        displayName: Course - Get a single course
+        description: Get courses by ID
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+      delete:
+        displayName: Course - Delete/Conclude a course
+        description: Delete course
+        outputMediaType: application/json
+        expects:
+          queryParameters:
+            event:
+              displayName: event
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+      put:
+        displayName: Course - Update a course
+        description: Update course
+        inputMediaType: application/json
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+  /accounts/{account_id}/courses:
+    ignored: false
+    operations:
+      post:
+        displayName: Course - Create a new course
+        description: Create course
+        inputMediaType: application/json
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            account_id:
+              displayName: Account id
+        ignored: false
+  /accounts/{account_id}/users:
+    ignored: false
+    operations:
+      get:
+        displayName: User - List users in account
+        description: List users in account
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            account_id:
+              displayName: Account id
+        ignored: false
+      post:
+        displayName: User - Create a user
+        description: Create and return a new user and pseudonym for an account.
+        inputMediaType: application/json
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            account_id:
+              displayName: Account id
+        ignored: false
+  /users/self/upcoming_events:
+    ignored: false
+    operations:
+      get:
+        displayName: 'User - List upcoming assignments, calendar events'
+        description: upcoming Events
+        outputMediaType: application/json
+        ignored: false
+  /users/{user_id}/missing_submissions:
+    ignored: false
+    operations:
+      get:
+        displayName: User - List Missing Submissions
+        description: list Missing Submission
+        outputMediaType: application/json
+        expects:
+          queryParameters:
+            user_id:
+              displayName: User id
+            observed_user_id:
+              displayName: Observed user id
+            include[]:
+              displayName: 'include[]'
+            filter[]:
+              displayName: 'filter[]'
+            course_ids[]:
+              displayName: 'Course ids[]'
+          uriParameters:
+            user_id:
+              displayName: User id
+        ignored: false
+  /courses/{course_id}/search_users:
+    ignored: false
+    operations:
+      get:
+        displayName: Course - List users in course
+        description: list Users in Course
+        outputMediaType: application/json
+        expects:
+          queryParameters:
+            search_term:
+              displayName: Search term
+            sort:
+              displayName: sort
+            enrollment_type[]:
+              displayName: 'Enrollment type[]'
+            enrollment_role:
+              displayName: Enrollment role
+            enrollment_role_id:
+              displayName: Enrollment role id
+            include[]:
+              displayName: 'include[]'
+            user_ids[]:
+              displayName: 'User ids[]'
+            enrollment_state[]:
+              displayName: 'Enrollment state[]'
+          uriParameters:
+            course_id:
+              displayName: Course id
+        ignored: false
+  /courses/{course_id}/users/{id}:
+    ignored: false
+    operations:
+      get:
+        displayName: Course - Get single user
+        description: get single user
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            course_id:
+              displayName: Course id
+            id:
+              displayName: id
+        ignored: false
+  /users/{user_id}/courses:
+    ignored: false
+    operations:
+      get:
+        displayName: Course - List courses for a user
+        description: List courses for a user
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            user_id:
+              displayName: User id
+        ignored: false
+  /courses/{course_id}/users/{user_id}/progress:
+    ignored: false
+    operations:
+      get:
+        displayName: Course - Get user progress
+        description: Get user progress
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            course_id:
+              displayName: Course id
+            user_id:
+              displayName: User id
+        ignored: false
+  /courses/{course_id}/bulk_user_progress:
+    ignored: false
+    operations:
+      get:
+        displayName: Course - Get bulk user progress
+        description: Get bulk user progress
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            course_id:
+              displayName: Course id
+        ignored: false
+  /courses/{course_id}/sections:
+    ignored: false
+    operations:
+      get:
+        displayName: Section - List course sections
+        description: Returns a paginated list of sections for a course
+        outputMediaType: application/json
+        expects:
+          queryParameters:
+            include:
+              displayName: include
+              description: 'Associations to include (students, avatar_url, enrollments, total_students, passback_status, permissions)'
+            search_term:
+              displayName: Search term
+              description: Searches course sections for the term. Minimum 2 characters.
+          uriParameters:
+            course_id:
+              displayName: Course id
+        ignored: false
+      post:
+        displayName: Section - Create course section
+        description: Creates a new section for this course.
+        inputMediaType: application/json
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            course_id:
+              displayName: Course id
+        ignored: false
+  /courses/{course_id}/sections/{id}:
+    ignored: false
+    operations:
+      get:
+        displayName: Section - Get section information
+        description: Get details about a specific section by course and section ID
+        outputMediaType: application/json
+        expects:
+          queryParameters:
+            include:
+              displayName: include
+              description: 'Associations to include (students, avatar_url, enrollments, total_students, passback_status, permissions)'
+          uriParameters:
+            course_id:
+              displayName: Course id
+            id:
+              displayName: id
+        ignored: false
+  /sections/{id}/crosslist:
+    ignored: false
+    operations:
+      delete:
+        displayName: Section - De-cross-list a section
+        description: De-cross-list a section
+        outputMediaType: application/json
+        expects:
+          queryParameters:
+            override_sis_stickiness:
+              displayName: Override sis stickiness
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+  /sections/{id}:
+    ignored: false
+    operations:
+      delete:
+        displayName: Section - Delete a section
+        description: Delete a section
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+      put:
+        displayName: Section - Edit a section
+        description: Modify an existing section.
+        inputMediaType: application/json
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            id:
+              displayName: id
+        ignored: false
+  /sections/{id}/crosslist/{new_course_id}:
+    ignored: false
+    operations:
+      post:
+        displayName: Section - Cross-list a section
+        description: Move the section to another course. The new course must belong to the same root account.
+        inputMediaType: application/json
+        outputMediaType: application/json
+        expects:
+          uriParameters:
+            id:
+              displayName: id
+            new_course_id:
+              displayName: New course id
+        ignored: false
